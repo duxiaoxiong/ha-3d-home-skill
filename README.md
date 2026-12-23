@@ -1,5 +1,7 @@
 # HA 3D Home Skill
 
+**[在线试用](https://duxiaoxiong.github.io/ha-3d-home-skill/)** · [下载 Skill](https://duxiaoxiong.github.io/ha-3d-home-skill/ha-3d-home.zip) · [下载可编辑模板](https://duxiaoxiong.github.io/ha-3d-home-skill/ha-3d-home-template.zip)
+
 让 AI 帮你把自己的家做成一个可以点的 Home Assistant 户型。没有 NAS、没有装修图，或者还没决定要不要装 Home Assistant，都可以从手头的设备开始。
 
 [国内设备接入索引](skills/ha-3d-home/references/china.md) · [界面与场景示例](skills/ha-3d-home/references/interaction.md) · [主机和屏幕怎么选](skills/ha-3d-home/references/hardware.md) · [Skill 入口](skills/ha-3d-home/SKILL.md)
@@ -8,7 +10,7 @@
 
 ## 先试，再决定怎么做
 
-点击仓库顶部的 Code → Download ZIP，解压后用浏览器打开 [examples/preview.html](examples/preview.html)。无需登录、联网或运行服务器。
+打开[在线样板房](https://duxiaoxiong.github.io/ha-3d-home-skill/)即可操作，不需要登录或安装 Home Assistant。试用页的「下载」菜单还提供单文件离线演示，保存后用浏览器打开即可。
 
 示例和 Skill 生成的项目使用同一套 Lit + Three.js 卡片。虚构住宅包含 **8 个空间、520 个部件、40 个设备与功能入口**。在地图上横拖旋转，挡住视线的前墙会淡出。右上角可切换俯视、日夜和模型主题（原版、积木、日式原木、粘土手办）。
 
@@ -26,7 +28,7 @@
 
 ## 让 Agent 接手
 
-将 `skills/ha-3d-home` 整个文件夹放进支持 Agent Skills 的工具的技能目录。Codex 默认是 `~/.codex/skills/ha-3d-home/`，新开会话就能使用。也可以把仓库交给能读文件的 Agent，请它从 `skills/ha-3d-home/SKILL.md` 开始。
+解压 [Skill 安装包](https://duxiaoxiong.github.io/ha-3d-home-skill/ha-3d-home.zip)，将 `ha-3d-home` 整个文件夹放进支持 Agent Skills 的工具的技能目录。Codex 默认是 `~/.codex/skills/ha-3d-home/`，新开会话就能使用。也可以把仓库交给能读文件的 Agent，请它从 `skills/ha-3d-home/SKILL.md` 开始。
 
 > 用 $ha-3d-home 帮我规划自家的三维面板。我有一台旧平板，平时用米家，想在出门前看到哪里还亮着灯。还没有户型图。
 
@@ -36,7 +38,9 @@ Agent 可以根据户型图、小区公开资料、手绘或口述画轮廓，�
 
 ## 自己动手
 
-只需 Python 3.9+。从仓库根目录运行，示例路径指向仓库以外的新目录：
+只需 Python 3.9+。下载[可编辑模板](https://duxiaoxiong.github.io/ha-3d-home-skill/ha-3d-home-template.zip)后，可直接改 `home.json`，按压缩包内的 README 在模板目录执行 `python3 scripts/home.py build .`。
+
+如果使用完整仓库，从仓库根目录运行以下命令，路径指向仓库以外的新目录：
 
 ```sh
 python3 skills/ha-3d-home/scripts/home.py init "../my-home"
@@ -68,5 +72,7 @@ npm --prefix renderer run build
 ```
 
 构建会更新 `skills/ha-3d-home/assets/card.js`。新建项目会带上它；原有项目请先备份并合并自定义修改，再更新私人目录的 `card.js` 并运行 Python 构建。旧版的简易卡片和配置需要一起升级。示范户型由 [sample.py](renderer/sample.py) 创建，重新运行会覆盖仓库内的示例 `home.json`，不会读取你家的资料。
+
+线上试用页由 [site/build.py](site/build.py) 从已提交的示例生成。维护者可在干净的仓库根目录运行 `python3 site/build.py ../ha-3d-site`，核对生成的五个文件（包括 `.nojekyll`），将它们发布至 `gh-pages` 分支根目录。
 
 内置 Three.js 与 Lit 依赖的许可和原作者声明保留在 [打包脚本](skills/ha-3d-home/assets/card.js) 及离线示例开头。

@@ -35,3 +35,7 @@
 !/renderer/package-lock.json
 !/renderer/tsconfig.json
 !/renderer/sample.py
+!/site/
+!/site/index.html
+!/site/build.py
+!/site/template.md
