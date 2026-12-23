@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9faf6">
+<meta name="description" content="在线体验 Home Assistant 三维户型。旋转八区样板房、试用家电特写和全屋场景，下载 Skill 与可编辑模板。">
+<meta name="referrer" content="no-referrer">
+<title>HA 3D Home · 在线试用</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#183b33;background:#f9faf6}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+nav,.brand,.action,summary,.status{display:flex;align-items:center}
+nav{gap:6px;padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));border-bottom:1px solid #173e3318}
+.brand{gap:9px;font-size:17px;font-weight:680;letter-spacing:-.35px;white-space:nowrap;margin-right:auto}
+.brand svg{width:28px;height:30px;stroke:#145746}
+.status{font-size:12px;letter-spacing:0;font-weight:500;gap:6px;color:#506760;padding-left:15px;margin-left:6px;border-left:1px solid #173e3326}
+.status::before{content:"";height:7px;width:7px;border-radius:50%;background:#36a47c}
+svg{height:18px;width:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+button,a,summary{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+.action,summary{list-style:none;gap:7px;padding:0 11px;min-height:40px;justify-content:center;border:0;border-radius:10px;background:transparent;font-weight:550}
+.action:hover,summary:hover,details[open]>summary,.menu a:hover{background:#163f320c}
+.action:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #50a892;outline-offset:2px}
+#downloads summary{color:white;background:#155747;padding:0 15px}
+#downloads summary:hover{background:#11473a}
+.pop{position:absolute;z-index:5;top:calc(58px + env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));width:min(352px,calc(100% - 24px));max-height:calc(100dvh - 80px);overflow:auto;padding:20px;background:#fffffff7;border-radius:17px;box-shadow:0 14px 48px #142e2729,0 1px 5px #173c3214;border:1px solid #18392f17}
+.menu{padding:7px}
+.menu a{display:block;border-radius:11px;padding:13px}
+.menu small,.pop p{display:block;color:#536a63;font-size:13px;line-height:1.6;margin:3px 0 0}
+.pop h2{margin:0;font-size:17px}
+.pop p+p{margin-top:13px}
+.pop b{font-weight:650;color:#174437}
+.pop .link{display:inline-block;margin-top:14px;color:#185648;text-decoration:underline;text-underline-offset:4px}
+iframe{border:none;flex:1 1 0;min-height:0;width:100%;background:#e9eee6}
+@media(max-width:690px){nav{gap:2px;padding:calc(4px + env(safe-area-inset-top)) 9px 4px 12px}.brand{font-size:15px;gap:6px}.brand svg{width:23px}.status,.label{display:none}.action,summary{padding:0;min-width:38px;min-height:42px}#downloads summary{min-height:36px;padding:0 10px;gap:6px;font-size:13px}.pop{right:12px;top:calc(50px + env(safe-area-inset-top))}}
+@media(max-width:359px){.brand svg,#downloads svg{display:none}.action,summary{min-width:34px}}
+@media(max-height:470px){nav{padding-block:2px}.action,summary,#downloads summary{min-height:34px}.pop{top:40px}}
+</style>
+</head>
+<body>
+<nav aria-label="在线试用工具">
+  <div class="brand">
+    <svg viewBox="0 0 30 32" aria-hidden="true"><path fill="#c1e1d3" d="M2 10 15 3l13 7-13 7z"/><path d="M2 10v13l13 7 13-7V10M15 30V17m-6-3v-4l6-3 6 3v4M8 26v-6l3 1.6v6.2m8 0v-6l5-2.8v6"/></svg>
+    HA 3D Home <span class="status">在线试用</span>
+  </div>
+  <details>
+    <summary aria-label="试玩指南" title="试玩指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></svg><span class="label">试玩指南</span></summary>
+    <section class="pop">
+      <h2>试试这间样板房</h2>
+      <p><b>转动户型</b>　拖动画面旋转，双指或滚轮缩放。右上角「···」可以换成积木、原木或粘土主题。</p>
+      <p><b>走进客厅</b>　点「客厅」再点「电视」，镜头会推到电视柜前。点左上角返回全屋。</p>
+      <p><b>体验场景</b>　切到夜景，点「观影」看射灯和窗帘联动，再点「一键离家」查看关停清单。</p>
+      <p>设备均为模拟。点工具栏的重置按钮可以恢复初始状态。</p>
+      <a class="link" href="./preview.html">打开纯户型视图 ↗</a>
+    </section>
+  </details>
+  <button type="button" class="action" id="reset" title="重置演示" aria-label="重置演示"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.2 10a8.2 8.2 0 1 1 .7 6"/></svg><span class="label">重置</span></button>
+  <a class="action" title="GitHub 仓库" aria-label="GitHub 仓库" href="https://github.com/duxiaoxiong/ha-3d-home-skill" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><span class="label">GitHub</span></a>
+  <details id="downloads">
+    <summary aria-label="下载" title="下载"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载</summary>
+    <section class="pop menu">
+      <a href="./ha-3d-home.zip" download><b>Skill 安装包 ↓</b><small>给 AI 助手安装，包含接入指南和生成工具</small></a>
+      <a href="./ha-3d-home-template.zip" download><b>可编辑户型模板 ↓</b><small>含示例数据、生成脚本和离线体验页</small></a>
+      <a href="./preview.html" download="ha-3d-home.html"><b>离线演示 ↓</b><small>一个 HTML 文件，下载后用浏览器打开</small></a>
+    </section>
+  </details>
+</nav>
+<iframe title="全屋空间 · 模拟设备" src="./preview.html" allowfullscreen></iframe>
+<script>
+const menus = [...document.querySelectorAll('details')];
+const frame = document.querySelector('iframe');
+const closeMenus = except => menus.forEach(menu => { if (menu !== except) menu.open = false });
+document.addEventListener('click', e => closeMenus(e.target.closest('summary')?.parentElement));
+function escape(e) {
+  if (e.key !== 'Escape') return;
+  menus.find(menu => menu.open)?.querySelector('summary').focus();
+  closeMenus();
+}
+document.addEventListener('keydown', escape);
+frame.addEventListener('load', () => {
+  frame.contentDocument.addEventListener('pointerdown', () => closeMenus(), true);
+  frame.contentDocument.addEventListener('keydown', escape);
+});
+document.querySelector('#reset').onclick = () => frame.contentWindow.location.reload();
+</script>
+</body>
+</html>
