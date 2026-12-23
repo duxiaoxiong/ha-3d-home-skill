@@ -4,11 +4,25 @@
 
 [国内设备接入索引](skills/ha-3d-home/references/china.md) · [界面与场景示例](skills/ha-3d-home/references/interaction.md) · [主机和屏幕怎么选](skills/ha-3d-home/references/hardware.md) · [Skill 入口](skills/ha-3d-home/SKILL.md)
 
-![虚构两室的离线演示：可旋转户型、选房间和切换模拟灯](examples/day.png)
+![三维全屋空间：八区示范户型与快捷场景](examples/day.png)
 
 ## 先试，再决定怎么做
 
-下载仓库 ZIP 后解压，用浏览器打开 [examples/preview.html](examples/preview.html)。示例自带渲染库，不用登录或启动服务器。试着横拖旋转，点进书房，再切夜景，点开顶灯。点击「离家」能先看到哪些灯会关、哪些设备会跳过。全程只改变模拟数据。
+点击仓库顶部的 Code → Download ZIP，解压后用浏览器打开 [examples/preview.html](examples/preview.html)。无需登录、联网或运行服务器。
+
+示例和 Skill 生成的项目使用同一套 Lit + Three.js 卡片。虚构住宅包含 **8 个空间、520 个部件、40 个设备与功能入口**。在地图上横拖旋转，挡住视线的前墙会淡出。右上角可切换俯视、日夜和模型主题（原版、积木、日式原木、粘土手办）。
+
+- **客厅 → 电视**：镜头在原户型里推进，右侧打开遥控器。点“查看户型”或返回，可以恢复房间视角。
+- **厨房 → 冰箱或洗碗机**：查看温区、程序和耗材提醒。阳台能看到洗衣进度和晾衣架升降。
+- **全屋 → 观影、回家、晚安、一键离家**：观察灯光、窗帘、环境设备联动。离家会先列出关闭项和需要保持运行的家电。
+
+![电视原位特写与遥控器](examples/tv.png)
+
+| 手机夜景 | 冰箱温区 | 洗衣进度 |
+|---|---|---|
+| ![手机夜景](examples/phone.png) | ![冰箱](examples/fridge.png) | ![洗衣机](examples/washer.png) |
+
+[积木主题](examples/brick.png) · [离家预检](examples/away.png)
 
 ## 让 Agent 接手
 
@@ -34,9 +48,9 @@ python3 skills/ha-3d-home/scripts/home.py init "../my-home"
 python3 skills/ha-3d-home/scripts/home.py build "../my-home"
 ```
 
-接入 HA 时，仅将 `public/room-atlas.js` 放到 HA 配置目录的 `www`。把 `card.yaml` 用在需要登录的仪表盘中。真实卡片打开 HA 原生设备详情；回家和离家按钮只在离线示例中出现。详见[接入](skills/ha-3d-home/references/devices.md)和[部署回退](skills/ha-3d-home/references/release.md)。
+接入 HA 时，仅将 `public/room-atlas.js` 放到 HA 配置目录的 `www`。把 `card.yaml` 用在需要登录的仪表盘中。真实卡片可直接操作已绑定的设备，聚合家电面板需要配置辅助实体。全屋场景与跨房间批控须映射自己的 HA 脚本，未绑定时禁用。详见[接入](skills/ha-3d-home/references/devices.md)和[部署回退](skills/ha-3d-home/references/release.md)。
 
-![离线夜景演示：离家前确认，保留路由器并跳过离线阅读灯](examples/night.png)
+![离线夜景演示：暖光与渐变磨砂面板](examples/night.png)
 
 ## 一起维护国内接入表
 
@@ -44,4 +58,15 @@ python3 skills/ha-3d-home/scripts/home.py build "../my-home"
 
 [找图与拍摄](skills/ha-3d-home/references/survey.md) · [安装主机](skills/ha-3d-home/references/hosts.md) · [浏览器与实机验证](skills/ha-3d-home/references/verify.md) · [常见弯路](skills/ha-3d-home/references/lessons.md)
 
-本仓库附带 [Three.js](https://github.com/mrdoob/three.js) 0.160.1 的精简构建，MIT 许可与原作者声明随 [three-lite.js](skills/ha-3d-home/assets/three-lite.js) 和离线示例保留。
+## 修改前端
+
+[renderer](renderer) 包含可编辑源码。普通用户直接使用随包生成的静态脚本即可。开发者可以使用 Node.js 22.12+ 和 npm：
+
+```sh
+npm --prefix renderer ci
+npm --prefix renderer run build
+```
+
+构建会更新 `skills/ha-3d-home/assets/card.js`。新建项目会带上它；原有项目请先备份并合并自定义修改，再更新私人目录的 `card.js` 并运行 Python 构建。旧版的简易卡片和配置需要一起升级。示范户型由 [sample.py](renderer/sample.py) 创建，重新运行会覆盖仓库内的示例 `home.json`，不会读取你家的资料。
+
+内置 Three.js 与 Lit 依赖的许可和原作者声明保留在 [打包脚本](skills/ha-3d-home/assets/card.js) 及离线示例开头。

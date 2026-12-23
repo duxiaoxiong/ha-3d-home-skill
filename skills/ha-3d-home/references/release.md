@@ -17,8 +17,8 @@
   type: module
 ```
 
-- UI 仪表盘：设置 → 仪表盘 → 添加仪表盘，自建空白试用页。打开试用页 → 编辑 → 添加卡片 → 手动，将**生成的 card.yaml 全文**放入这张卡，保留 `type: custom:room-atlas-card` 和 `plan` 层级。YAML 仪表盘则将同一对象按列表缩进加入目标视图的 `cards`。这是单张卡片，不能拿它覆盖整个 dashboard 或 configuration.yaml。宽屏建议用仅一张卡的面板视图。相关说明：[资源](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/)、[自定义卡片](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/)。
-- 新标签页完整刷新，检查实际加载 URL、画面、已绑定设备数与一个常用实体的实际状态。按钮若显示“未绑定”，先到 `home.json` 填真实实体，重建后更新**私有卡片**。若无法显示，先查浏览器 Network 的资源状态码、MIME 和第一个控制台错误。客户端注册过旧的自定义元素后必须重新加载页面。按[验收指南](verify.md)确认后，才按用户目标迁入正式页。
+- UI 仪表盘：设置 → 仪表盘 → 添加仪表盘，自建空白试用页。打开试用页 → 编辑 → 添加卡片 → 手动，将**生成的 card.yaml 全文**放入这张卡，保留 `type`（值为 `custom:room-atlas-card`）、`plan`、`names` 和 `items` 层级。文件用 YAML 兼容的 JSON 格式书写。YAML 仪表盘则将同一对象按列表缩进加入目标视图的 `cards`。这是单张卡片，不能拿它覆盖整个 dashboard 或 configuration.yaml。宽屏建议用仅一张卡的面板视图。相关说明：[资源](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/)、[自定义卡片](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/)。
+- 新标签页完整刷新，检查实际加载 URL、画面、已绑定设备数与一个常用实体的实际状态。设备若没有状态，先到 `home.json` 填真实实体，重建后更新**私有卡片**。若无法显示，先查浏览器 Network 的资源状态码、MIME 和第一个控制台错误。客户端注册过旧的自定义元素后必须重新加载页面。按[验收指南](verify.md)确认后，才按用户目标迁入正式页。
 
 ## 回退与维护
 

@@ -1,0 +1,259 @@
+/* Minimal translucent glass 3D scene markers & unified vector device icons.
+   Imported after style.css; preserves .pin positioning, appear animation & touch gestures. */
+
+main{
+ --pin-bg:linear-gradient(155deg,rgba(255,255,255,.58),rgba(243,249,246,.40));
+ --pin-bg-hover:linear-gradient(155deg,rgba(255,255,255,.72),rgba(245,250,247,.54));
+ --pin-rim:rgba(255,255,255,.70);
+ --pin-ink:#1c3732;
+ --pin-shadow:0 2px 10px rgba(20,44,38,.09),0 .5px 1.5px rgba(20,44,38,.07),inset 0 1px 0 rgba(255,255,255,.74);
+ --pin-text-shadow:0 .5px 0 rgba(255,255,255,.35);
+
+ --pin-warm-bg:linear-gradient(145deg,rgba(255,247,216,.74),rgba(255,225,154,.54));
+ --pin-warm-bg-hover:linear-gradient(145deg,rgba(255,249,224,.84),rgba(255,229,166,.66));
+ --pin-warm-rim:rgba(238,182,74,.62);
+ --pin-warm-ink:#6d3f0a;
+ --pin-warm-shadow:0 2px 12px rgba(214,146,34,.18),0 1px 2px rgba(122,74,12,.08),inset 0 1px 0 rgba(255,253,242,.80);
+ --pin-warm-orb-shadow:0 0 14px rgba(246,184,66,.34),0 2px 8px rgba(176,114,18,.14),inset 0 1px 0 rgba(255,254,246,.86);
+
+ --pin-alert-bg:linear-gradient(145deg,rgba(255,235,232,.84),rgba(249,198,192,.68));
+ --pin-alert-bg-hover:linear-gradient(145deg,rgba(255,240,238,.92),rgba(250,206,200,.78));
+ --pin-alert-rim:rgba(218,72,60,.78);
+ --pin-alert-ink:#9d2118;
+ --pin-alert-shadow:0 0 0 2px rgba(225,84,71,.16),0 3px 12px rgba(196,54,43,.24),inset 0 1px 0 rgba(255,247,246,.78);
+}
+
+main.night{
+ --pin-bg:linear-gradient(155deg,rgba(36,52,68,.56),rgba(20,31,44,.44));
+ --pin-bg-hover:linear-gradient(155deg,rgba(48,68,88,.68),rgba(28,42,58,.56));
+ --pin-rim:rgba(216,238,248,.20);
+ --pin-ink:#eef6f5;
+ --pin-shadow:0 4px 14px rgba(4,9,18,.34),inset 0 1px 0 rgba(255,255,255,.13);
+ --pin-text-shadow:0 1px 2px rgba(5,10,18,.38);
+
+ --pin-warm-bg:linear-gradient(145deg,rgba(255,228,158,.92),rgba(255,191,77,.78));
+ --pin-warm-bg-hover:linear-gradient(145deg,#ffebbf,#ffcb72);
+ --pin-warm-rim:rgba(255,224,151,.64);
+ --pin-warm-ink:#4a2c08;
+ --pin-warm-shadow:0 3px 14px rgba(0,0,0,.32),0 0 12px rgba(247,182,68,.22),inset 0 1px 0 rgba(255,234,182,.24);
+ --pin-warm-orb-shadow:0 0 16px rgba(248,190,78,.36),0 3px 10px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,238,190,.28);
+
+ --pin-alert-bg:linear-gradient(145deg,rgba(170,48,42,.58),rgba(120,28,26,.48));
+ --pin-alert-bg-hover:linear-gradient(145deg,rgba(190,56,48,.68),rgba(138,34,30,.58));
+ --pin-alert-rim:rgba(255,130,120,.70);
+ --pin-alert-ink:#ffe0dc;
+ --pin-alert-shadow:0 0 0 2px rgba(255,112,100,.22),0 4px 14px rgba(180,36,30,.36),inset 0 1px 0 rgba(255,212,206,.24);
+}
+
+/* Vector device icon styling (scene markers & sidebar list) */
+.dev-ic{
+ width:18px;height:18px;flex:none;display:block;
+ fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round
+}
+.dev-ic .dev-ic-fill{fill:none}
+.lit .dev-ic .dev-ic-fill,
+.attention .dev-ic .dev-ic-fill,
+.alert-notice .dev-ic .dev-ic-fill,
+.alert .dev-ic .dev-ic-fill,
+.alert-urgent .dev-ic .dev-ic-fill{fill:currentColor;fill-opacity:.17}
+.detail span:first-child .dev-ic{width:21px;height:21px}
+.room-vacuum-cta .dev-ic{width:21px;height:21px}
+
+/* Base 3D pin: room pill by default */
+.pin{
+ position:absolute;z-index:6;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ transform:translate(-50%,-50%);
+ min-height:32px;padding:5px 12px;border-radius:999px;
+ border:1px solid var(--pin-rim);
+ background:var(--pin-bg);color:var(--pin-ink);
+ -webkit-backdrop-filter:blur(14px) saturate(140%);
+ backdrop-filter:blur(14px) saturate(140%);
+ box-shadow:var(--pin-shadow);
+ text-shadow:var(--pin-text-shadow);
+ font-size:clamp(12px,1.02cqw,14px);font-weight:560;line-height:1.2;
+ letter-spacing:.015em;font-variant-numeric:tabular-nums;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ animation:appear .18s var(--ease);
+ transition:background .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),color .18s var(--ease)
+}
+.pin:not([style]){visibility:hidden}
+.pin small{font-size:.86em;font-weight:500;color:inherit;opacity:.82;line-height:1.15}
+
+/* Device marker capsule (with label) */
+.pin.marker{
+ min-width:40px;min-height:39px;padding:5px 11px 5px 9px;gap:5px;
+ border-radius:999px;
+ font-size:clamp(11.5px,.96cqw,13px);font-weight:540;line-height:1.15;letter-spacing:.01em
+}
+.pin.marker .dev-ic{width:21px;height:21px;stroke-width:1.85;opacity:.92}
+
+/* Pure-icon device marker (e.g. lamps): airy floating circle */
+.pin.marker.icon-only{
+ width:44px;height:44px;min-width:44px;min-height:44px;
+ padding:0;gap:0;border-radius:50%
+}
+.pin.marker.icon-only .dev-ic{width:24px;height:24px;stroke-width:1.8;opacity:.94}
+
+/* Unified soft warm amber: lit rooms, lit devices, attention & notice reminders */
+.pin.lit,
+.pin.attention,
+.pin.alert-notice,
+.pin.marker.lit,
+.pin.marker.attention,
+.pin.marker.alert-notice{
+ background:var(--pin-warm-bg);
+ border-color:var(--pin-warm-rim);
+ color:var(--pin-warm-ink);
+ box-shadow:var(--pin-warm-shadow)
+}
+.pin.marker.icon-only.lit,
+.pin.marker.icon-only.attention,
+.pin.marker.icon-only.alert-notice{
+ box-shadow:var(--pin-warm-orb-shadow)
+}
+
+/* Room alerts retain the yellow glass, with a stronger rim and explicit message. */
+.pin.alert:not(.marker){background:var(--pin-warm-bg);color:var(--pin-warm-ink);border:1px solid var(--pin-alert-rim)}
+.pin.alert:not(.marker) small{font-weight:650;opacity:1}
+.pin.alert,
+.pin.alert-urgent,
+.pin.marker.alert,
+.pin.marker.alert-urgent{
+ z-index:7;
+ background:var(--pin-alert-bg);
+ border-color:var(--pin-alert-rim);
+ color:var(--pin-alert-ink);
+ box-shadow:var(--pin-alert-shadow)
+}
+
+/* Selected device/room marker: crisp ring while preserving state tint */
+.pin.selected,
+.pin.marker.selected{
+ z-index:8;
+ border-color:var(--green);
+ outline:2px solid color-mix(in srgb,var(--green) 88%,transparent);
+ outline-offset:2px;
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent),var(--pin-shadow)
+}
+.pin.lit.selected,
+.pin.attention.selected,
+.pin.alert-notice.selected{
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 20%,transparent),var(--pin-warm-shadow)
+}
+.pin.alert.selected,
+.pin.alert-urgent.selected{
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent),var(--pin-alert-shadow)
+}
+
+/* Interaction feedback: keep geometry stable (no scale shift during press/hold) */
+button.pin:active:not(:disabled),
+.pin.marker:active:not(:disabled){scale:1;filter:none;opacity:.88}
+@media(hover:hover){
+ .pin:hover:not(:disabled){filter:none}
+ .pin:is(.mode-wide *,.mode-tablet-portrait *,.marker):hover:not(:disabled){background:var(--pin-bg-hover)}
+ .pin:hover:not(:disabled):not(.selected){z-index:7}
+ .pin:is(.mode-wide *,.mode-tablet-portrait *,.marker):is(.lit,.attention,.alert-notice):hover:not(:disabled){background:var(--pin-warm-bg-hover)}
+ .pin.marker.alert:hover:not(:disabled),
+ .pin.alert-urgent:hover:not(:disabled){background:var(--pin-alert-bg-hover)}
+}
+.pin:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Subtle glass-compatible leader lines */
+.pin-leaders line{stroke-width:1.15;stroke-opacity:.34;stroke-dasharray:none}
+.pin-leaders circle{r:2.1;fill-opacity:.55}
+
+/* Mobile room names read like map labels. The touch box stays larger than
+   the lettering, and the feather follows the text rather than the button. */
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker){
+ --label-halo:255 255 252;--label-ink:#192f2d;
+ min-width:35px;min-height:32px;padding:2px 4px;gap:3px;
+ border:0;box-shadow:none;border-radius:0;letter-spacing:.045em;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ font-size:11px;font-weight:450;line-height:1.28;
+ color:var(--label-ink);text-shadow:0 0 1px rgb(var(--label-halo)),0 0 3px rgb(var(--label-halo));
+ background:none
+}
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker)::before{
+ content:"";position:absolute;inset:2px -4px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,rgb(var(--label-halo) / .8),rgb(var(--label-halo) / .5) 50%,transparent 100%)
+}
+.night:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker){
+ --label-halo:11 27 39;--label-ink:#f5fcff
+}
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker):is(.lit,.attention){
+ --label-halo:255 224 147;--label-ink:#573208
+}
+.night:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker):is(.lit,.attention){
+ --label-halo:39 30 14;--label-ink:#ffde8a
+}
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker):is(.lit,.attention)::after{
+ content:"";position:absolute;width:13px;height:2px;bottom:5px;
+ background:#ffb424;box-shadow:0 0 3px #ffad2455;pointer-events:none
+}
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker).alert::after{background:#f3543b}
+:is(.mode-mobile,.mode-landscape-compact) .pin:not(.marker).alert{
+ --label-halo:255 237 220;--label-ink:#862419
+}
+.mode-mobile .pin small{font-size:10px}
+.mode-mobile.mobile-home .pin:not(.alert):not(.alert-urgent) small{display:none}
+.mode-mobile .pin.marker{
+ min-width:34px;min-height:35px;padding:4px 9px 4px 7px;gap:4px;font-size:11px
+}
+.mode-mobile .pin.marker .dev-ic{width:18px;height:18px}
+.mode-mobile .pin.marker.icon-only{
+ width:40px;height:40px;min-width:40px;min-height:40px;padding:0;gap:0;border-radius:50%
+}
+.mode-mobile .pin.marker.icon-only .dev-ic{width:22px;height:22px}
+
+/* Ultra-narrow mobile (<=355px) */
+@container(max-width:355px){
+ .mode-mobile .pin:not(.marker){min-width:32px;min-height:30px;padding-inline:2px;font-size:10.5px}
+ .mode-mobile .pin.marker{
+  min-width:32px;min-height:32px;padding:3px 7.5px 3px 6px;gap:3px;font-size:10px
+ }
+ .mode-mobile .pin.marker .dev-ic{width:18px;height:18px}
+ .mode-mobile .pin.marker.icon-only{
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;gap:0;border-radius:50%
+ }
+}
+
+/* Compact landscape (height <500px) */
+.mode-landscape-compact .pin:not(.marker){min-height:30px;font-size:10.5px}
+.mode-landscape-compact .pin:not(.alert):not(.alert-urgent) small{display:none}
+.mode-landscape-compact .pin.marker{
+ min-width:32px;min-height:32px;padding:3.5px 8px 3.5px 6.5px;gap:3.5px;font-size:10.5px
+}
+.mode-landscape-compact .pin.marker .dev-ic{width:18px;height:18px}
+.mode-landscape-compact .pin.marker.icon-only{
+ width:36px;height:36px;min-width:36px;min-height:36px;padding:0;gap:0;border-radius:50%
+}
+.mode-landscape-compact .pin.marker.icon-only .dev-ic{width:22px;height:22px}
+
+/* Reduced transparency or no backdrop-filter fallback */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ main{
+  --pin-bg:rgba(247,251,248,.92);
+  --pin-warm-bg:rgba(255,241,200,.94);
+  --pin-alert-bg:rgba(255,226,222,.95)
+ }
+ main.night{
+  --pin-bg:rgba(28,42,56,.92);
+  --pin-warm-bg:#ffd582;
+  --pin-alert-bg:rgba(146,38,34,.94)
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ main{
+  --pin-bg:rgba(247,251,248,.95);
+  --pin-warm-bg:rgba(255,241,200,.96);
+  --pin-alert-bg:rgba(255,226,222,.96)
+ }
+ main.night{
+  --pin-bg:rgba(28,42,56,.95);
+  --pin-warm-bg:#ffd582;
+  --pin-alert-bg:rgba(146,38,34,.95)
+ }
+ .pin{-webkit-backdrop-filter:none;backdrop-filter:none}
+}

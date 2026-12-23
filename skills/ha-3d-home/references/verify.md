@@ -4,13 +4,13 @@
 
 ## 没有自动化时，把下列动作分轮发给用户
 
-1. “用浏览器打开我给的 preview.html。看到‘离线模拟’和房间名后，点进一个房间，再点全屋。请告诉我进门左右和阳台的位置对不对。”若手机文件管理器只显示文本，在电脑浏览器打开。需要本机 HTTP 时，在仅含示例的目录用 `python3 -m http.server 8765 --bind 127.0.0.1`，访问 `http://127.0.0.1:8765/preview.html`；用完 Ctrl+C。这个地址只能本机用。
+1. “用浏览器打开我给的 preview.html。看到模拟状态和房间名后，点进一个房间，再点全屋。请告诉我进门左右和阳台的位置对不对。”若手机文件管理器只显示文本，在电脑浏览器打开。需要本机 HTTP 时，在仅含示例的目录用 `python3 -m http.server 8765 --bind 127.0.0.1`，访问 `http://127.0.0.1:8765/preview.html`；用完 Ctrl+C。这个地址只能本机用。
 2. “左右拖动画面，点俯视、复位，再点一盏模拟灯。试试竖屏和横屏，底部按钮都能点到吗？”无硬件加速时应有平面图和设备列表。要看遮挡时只需用户提供局部画面或文字现象。
 3. “如果试的是灯，打开 HA 里的试用页，看刚才那盏灯。先在原 App 切一次，再从卡片打开详情试一次，确认灯本身有反应，最后恢复原状。”只在获准试灯时这样做。只读设备可对照现场读数。记录哪个方向失败。没有回报就写“待用户实测”，不要代填。
 
 ## 有自动化时
 
-- 浏览器工具：打开目标页 → 读取结构 → 按文字或作用域定位 → 操作 → 等可观察结果。例：起步包房名在地图和导航各有一个，限定 `nav`；设备在 `footer`。遇到 Shadow DOM 先找 `room-atlas-card` 再取 `shadowRoot`。画布内容要看实际渲染，DOM 有 canvas 不等于有画面。
+- 浏览器工具：打开目标页 → 读取结构 → 按文字或作用域定位 → 操作 → 等可观察结果。例：用 `button.pin` 限定地图标记，用 aria-label 前缀查找具体设备。遇到 Shadow DOM 先找 `room-atlas-card` 再取 `shadowRoot`。画布内容要看实际渲染，DOM 有 canvas 不等于有画面。
 - 普通 Chromium CDP：可以用现有客户端。需要启动调试浏览器时用**独立临时配置目录**，不占用户主配置；只监听回环，端口先查空闲。示例（按系统换浏览器可执行文件和目录）：
 
 ```sh
@@ -22,7 +22,7 @@ google-chrome --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 
 ```js
 const host = document.querySelector('room-atlas-card')
 const root = host.shadowRoot
-console.table([...root.querySelectorAll('nav button,footer button')].map(b => ({
+console.table([...root.querySelectorAll('button.pin,.scene-dock button')].map(b => ({
   label: b.textContent, visible: !!b.getClientRects().length,
   disabled: b.disabled, selected: b.getAttribute('aria-pressed')
 })))
@@ -38,14 +38,14 @@ try {
   const page=await browser.newPage({viewport:{width:360,height:740}})
   page.setDefaultTimeout(8000)
   await page.goto(pathToFileURL(process.argv[2]).href)
-  await page.getByText(/离线模拟/).waitFor()
-  await page.locator('nav').getByText('客厅',{exact:true}).click()
-  const devices=page.locator('footer')
-  await devices.getByText(/顶灯/).waitFor({state:'hidden'})
-  await devices.getByText('主灯 · 已开').click()
-  await devices.getByText('主灯 · 已关').waitFor()
-  await page.getByRole('button',{name:'复位'}).click()
-  await devices.getByText('顶灯 · 已关').waitFor()
+  const card=page.locator('room-atlas-card')
+  const living=card.locator('button.pin[aria-label^="客厅，"]')
+  await living.click()
+  const lamp=card.locator('button.pin[aria-label^="客厅主灯，"]')
+  await lamp.click()
+  await card.locator('button.pin[aria-label^="客厅主灯，已开启"]').waitFor()
+  await card.getByRole('button',{name:'返回全屋',exact:true}).click()
+  await living.waitFor()
   console.log('离线选房、切灯和返回通过')
 } finally { await browser.close() }
 ```

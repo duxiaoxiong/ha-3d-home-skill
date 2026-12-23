@@ -1,6 +1,7 @@
 # Private projects belong outside this repository.
 *
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/examples/
 !/examples/preview.html
@@ -15,8 +16,22 @@
 !/skills/ha-3d-home/assets/card.js
 !/skills/ha-3d-home/assets/home.json
 !/skills/ha-3d-home/assets/progress.md
-!/skills/ha-3d-home/assets/three-lite.js
 !/skills/ha-3d-home/references/
 !/skills/ha-3d-home/references/*.md
 !/skills/ha-3d-home/scripts/
 !/skills/ha-3d-home/scripts/home.py
+!/examples/phone.png
+!/examples/fridge.png
+!/examples/tv.png
+!/examples/washer.png
+!/examples/brick.png
+!/examples/away.png
+!/renderer/
+!/renderer/*.ts
+!/renderer/*.js
+!/renderer/*.mjs
+!/renderer/*.css
+!/renderer/package.json
+!/renderer/package-lock.json
+!/renderer/tsconfig.json
+!/renderer/sample.py

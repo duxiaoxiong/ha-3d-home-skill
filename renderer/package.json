@@ -1,0 +1,16 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@types/three": "0.160.0",
+    "esbuild": "0.25.12",
+    "lit": "3.3.2",
+    "three": "0.160.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "name": "floor",
+  "private": true
+}

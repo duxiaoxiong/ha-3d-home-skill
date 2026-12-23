@@ -1,0 +1,3 @@
+# Lit template whitespace is significant. Keep generated files byte-exact.
+examples/preview.html -text whitespace=-blank-at-eol linguist-generated=true
+skills/ha-3d-home/assets/card.js -text whitespace=-blank-at-eol linguist-generated=true
