@@ -1,0 +1,4 @@
+interface:
+  display_name: "规划我的 3D 智能家居"
+  short_description: "从手头设备和生活场景出发，设计、搭建适合自家的三维户型面板"
+  default_prompt: "用 $ha-3d-home 帮我规划一个适合我家的 3D 智能家居面板，我还没想好从哪里开始。"

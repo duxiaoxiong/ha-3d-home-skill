@@ -1,0 +1,22 @@
+# Private projects belong outside this repository.
+*
+!/.gitignore
+!/README.md
+!/examples/
+!/examples/preview.html
+!/examples/day.png
+!/examples/night.png
+!/skills/
+!/skills/ha-3d-home/
+!/skills/ha-3d-home/SKILL.md
+!/skills/ha-3d-home/agents/
+!/skills/ha-3d-home/agents/openai.yaml
+!/skills/ha-3d-home/assets/
+!/skills/ha-3d-home/assets/card.js
+!/skills/ha-3d-home/assets/home.json
+!/skills/ha-3d-home/assets/progress.md
+!/skills/ha-3d-home/assets/three-lite.js
+!/skills/ha-3d-home/references/
+!/skills/ha-3d-home/references/*.md
+!/skills/ha-3d-home/scripts/
+!/skills/ha-3d-home/scripts/home.py
